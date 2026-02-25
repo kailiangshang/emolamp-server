@@ -1,0 +1,73 @@
+# EmoLamp Server 配置文件
+server:
+  ip: "0.0.0.0"
+  port: 8000
+  http_port: 8003
+  auth_key: "emolamp-secret-key-change-in-production"
+  auth:
+    enabled: false
+    allowed_devices: []
+    expire_seconds: 3600
+
+# 日志配置
+log:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}"
+  log_dir: "logs"
+
+# 选择使用的模块
+selected_module:
+  VAD: "silero"
+  ASR: "sherpa_onnx_local"
+  LLM: "openai"
+  TTS: "edgetts"
+  Memory: "mem_local_short"
+  Intent: "function_call"
+
+# VAD 配置
+VAD:
+  SileroVAD:
+    threshold: 0.5
+    sampling_rate: 16000
+
+# ASR 配置
+ASR:
+  sherpa_onnx_local:
+    type: "sherpa_onnx_local"
+    model: "sherpa-onnx-paraformer-zh-2023-09-14"
+    device: "cpu"
+    output_dir: "tmp/asr_output"
+    model_dir: "models/sherpa-onnx"
+
+# LLM 配置
+LLM:
+  OpenAI:
+    api_base: "https://api.openai.com/v1"
+    api_key: "your-openai-api-key-here"
+    model: "gpt-3.5-turbo"
+    temperature: 0.7
+
+# TTS 配置
+TTS:
+  EdgeTTS:
+    voice: "zh-CN-XiaoxiaoNeural"
+    rate: "+0%"
+    volume: "+0%"
+
+# Memory 配置
+Memory:
+  mem_local_short:
+    max_history: 10
+
+# Intent 配置
+Intent:
+  function_call:
+    max_retries: 3
+
+# 不从API读取配置（使用本地配置）
+read_config_from_api: false
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

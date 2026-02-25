@@ -1,0 +1,28 @@
+# EmoLamp 服务端 Docker 配置
+
+services:
+  emolamp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: emolamp-server
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      # WebSocket服务端口
+      - "8000:8000"
+      # HTTP服务端口（OTA和视觉分析）
+      - "8003:8003"
+    volumes:
+      # 配置文件目录
+      - ./config:/app/config
+      # 日志目录
+      - ./logs:/app/logs
+      # 模型文件目录
+      - ./models:/app/models
+      # 临时文件目录
+      - ./tmp:/app/tmp
+      # 数据目录
+      - ./data:/app/data
+    command: ["python", "app.py"]

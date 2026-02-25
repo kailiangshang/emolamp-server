@@ -1,0 +1,45 @@
+# EmoLamp Server - 精简版配置文件
+
+server:
+  host: "0.0.0.0"
+  port: 8000        # WebSocket端口
+  http_port: 8003   # HTTP API端口
+
+# 提供者配置
+providers:
+  # 语音识别
+  asr:
+    type: sherpa_onnx
+    model_dir: models/sherpa-onnx
+  
+  # 语音合成
+  tts:
+    type: edge_tts
+    voice: zh-CN-XiaoxiaoNeural  # 可选: zh-CN-YunxiNeural(男声), zh-CN-XiaoyiNeural
+  
+  # 大语言模型
+  llm:
+    type: openai
+    api_key: ${OPENAI_API_KEY}  # 从环境变量读取
+    model: gpt-3.5-turbo
+    api_base: https://api.openai.com/v1  # 可替换为兼容API
+  
+  # 语音活动检测
+  vad:
+    type: silero
+    threshold: 0.5
+    sample_rate: 16000
+
+# 记忆配置
+memory:
+  max_history: 10  # 保留最近10条对话
+
+# 台灯配置
+lamp:
+  default_brightness: 80
+  default_color: [255, 200, 100]  # 暖白色
+
+# 日志配置
+logging:
+  level: INFO
+  log_dir: logs
